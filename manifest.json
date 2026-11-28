@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Video Speed Overlay",
+  "version": "1.0.0",
+  "description": "Điều khiển tốc độ video trên mọi trang. Nhấn Alt+S để mở overlay.",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Video Speed (Alt+S)"
+  },
+  "commands": {
+    "toggle-overlay": {
+      "suggested_key": {
+        "default": "Alt+S"
+      },
+      "description": "Bật/tắt overlay điều chỉnh tốc độ video"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}
